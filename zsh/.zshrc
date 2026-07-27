@@ -72,12 +72,18 @@ fi
 export PATH=$PATH:/usr/local/go/bin
 
 # bun completions
-[ -s "/home/shlok/.bun/_bun" ] && source "/home/shlok/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # opencode
-export PATH=/home/shlok/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 export PATH="$PATH:$HOME/.dual-graph"
+
+# ---------------------------------------------------------------
+# Machine-local overrides (NOT tracked in dotfiles)
+# Put per-device paths, work repos, and secrets in ~/.zshrc.local
+# ---------------------------------------------------------------
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

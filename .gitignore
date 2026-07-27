@@ -1,1 +1,3 @@
-zsh/.zshrc.bak
+*.bak
+*.pre-stow
+*~

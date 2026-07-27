@@ -1,0 +1,13 @@
+# Files stow must never symlink into $HOME.
+# NOTE: this REPLACES stow's built-in default ignore list for this package,
+# so the defaults worth keeping are repeated here.
+# One regex per line; no '/' means it matches a basename at any depth.
+
+\.stow-local-ignore
+\.git
+\.gitignore
+
+# local scratch that must not leak into $HOME
+.*\.bak
+.*\.pre-stow
+.*~
