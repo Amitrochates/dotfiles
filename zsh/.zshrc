@@ -19,6 +19,26 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 DISABLE_AUTO_UPDATE=true     # skip OMZ's git update check on startup
 ZSH_DISABLE_COMPFIX=true     # skip the slow per-startup compinit security audit
 
+# ---------------------------------------------------------------
+# dotfiles drift report
+#
+# MUST stay above the instant prompt preamble below. p10k treats any console
+# I/O *after* that preamble as a fault and replaces the prompt with a warning —
+# deferring to a precmd hook does not help, because p10k re-registers its own
+# precmd when ~/.p10k.zsh is sourced later in this file, so it finalizes after
+# ours. Printing here, before the preamble, is plain terminal output.
+#
+# Just prints a cache file; `dot` (~/.zsh/functions/dotfiles.zsh) writes it.
+# ---------------------------------------------------------------
+if [[ -o interactive ]] && [ -z "$CURSOR_AGENT" ] && [ -z "$CLAUDECODE" ]; then
+  _dot_report_file="${XDG_CACHE_HOME:-$HOME/.cache}/dotfiles/report"
+  if [ -s "$_dot_report_file" ]; then
+    print -P "%F{yellow}⚠%f dotfiles:"
+    while IFS= read -r _dot_line; do print -r -- "  $_dot_line"; done < "$_dot_report_file"
+  fi
+  unset _dot_report_file _dot_line
+fi
+
 # Load Powerlevel10k instant prompt (recommended by P10k)
 # Speeds up shell loading
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then

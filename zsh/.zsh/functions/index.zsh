@@ -189,3 +189,6 @@ fi
 
 export EDITOR="nvim"
 export VISUAL="nvim"
+
+# dotfiles drift check -- defines `dot`, prints a cached report if out of sync
+[ -f "$HOME/.zsh/functions/dotfiles.zsh" ] && source "$HOME/.zsh/functions/dotfiles.zsh"
