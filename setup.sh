@@ -40,8 +40,8 @@ clone_if_missing https://github.com/zsh-users/zsh-autosuggestions.git \
 clone_if_missing https://github.com/zsh-users/zsh-syntax-highlighting.git \
                                                                     "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 
-command -v fzf >/dev/null 2>&1 || warn "fzf not found — the fzf plugin and the git/docker pickers won't work."
-command -v nvim >/dev/null 2>&1 || warn "nvim not found — the nvim package will still be linked."
+# Everything else this config wants is declared in packages.tsv and checked at
+# the end of this script — see step 5.
 
 # ---------------------------------------------------------------
 # 2. Clear conflicts
@@ -92,6 +92,33 @@ if [ ! -f "$HOME/.zshrc.local" ]; then
 # Machine-local zsh config — NOT tracked in ~/dotfiles.
 # Sourced at the end of ~/.zshrc. Per-device paths, work hooks, secrets.
 EOF
+fi
+
+# ---------------------------------------------------------------
+# 5. Declared packages
+#
+# Report only. Installing needs sudo and a package list this script has no
+# business choosing on its own — `pkg install` (a zsh function, available in
+# the next shell) does that interactively.
+# ---------------------------------------------------------------
+MANIFEST="$DOTFILES/packages.tsv"
+if [ -f "$MANIFEST" ]; then
+    missing=""
+    # name and bin columns of every non-comment row
+    while read -r name bins; do
+        found=0
+        for b in $(printf '%s' "$bins" | tr ',' ' '); do
+            if command -v "$b" >/dev/null 2>&1; then found=1; break; fi
+        done
+        [ "$found" -eq 0 ] && missing="$missing $name"
+    done < <(awk 'NF && $1 !~ /^#/ { print $2, $3 }' "$MANIFEST")
+
+    if [ -n "$missing" ]; then
+        warn "declared packages not installed:$missing"
+        warn "install them from a new shell with: pkg install"
+    else
+        info "all declared packages present"
+    fi
 fi
 
 info "Done. Start a new shell, or run: exec zsh"

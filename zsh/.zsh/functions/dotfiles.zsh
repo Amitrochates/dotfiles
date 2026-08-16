@@ -84,6 +84,16 @@ _dot_probe() {
     out=$(cd "$root" && stow -nv zsh nvim 2>&1 | grep -vE '^WARNING: in simulation mode')
     [ -n "$out" ] && print -r -- "symlink drift -- run \`dot relink\`"
   fi
+
+  # Declared packages (packages.tsv). Reported here so a fresh machine surfaces
+  # its gaps once a day rather than when a tool turns out to be missing.
+  # `pkg` is sourced ahead of this file; installing stays an explicit command.
+  if (( $+functions[_pkg_missing] )); then
+    local -a pmiss
+    pmiss=(${(f)"$(_pkg_missing)"})
+    (( ${#pmiss} )) && \
+      print -r -- "${#pmiss} declared package(s) missing (${(j:, :)pmiss}) -- run \`pkg install\`"
+  fi
 }
 
 dot() {

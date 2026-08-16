@@ -190,5 +190,10 @@ fi
 export EDITOR="nvim"
 export VISUAL="nvim"
 
+# declared packages -- defines `pkg`, reads <repo>/packages.tsv.
+# MUST come before dotfiles.zsh: that file backgrounds `dot check` as it is
+# sourced, and the check folds in `_pkg_missing` from here.
+[ -f "$HOME/.zsh/functions/packages.zsh" ] && source "$HOME/.zsh/functions/packages.zsh"
+
 # dotfiles drift check -- defines `dot`, prints a cached report if out of sync
 [ -f "$HOME/.zsh/functions/dotfiles.zsh" ] && source "$HOME/.zsh/functions/dotfiles.zsh"

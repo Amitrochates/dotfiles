@@ -1,0 +1,46 @@
+# Declared packages — the CLI tools this config expects on every machine.
+#
+# `pkg` reads this file. It is the only place package names live: setup.sh,
+# the shell drift report, and the README all defer to it.
+#
+#   pkg              what is declared but not installed here
+#   pkg install      fzf-pick from the missing ones and install
+#   pkg add          fzf-browse this system's packages, install, declare
+#
+# Columns are whitespace-separated. `-` means "no entry for this one".
+#
+#   group     free-form label; `pkg install -g <group>` installs just that set
+#   name      how the tool is referred to in this file
+#   bin       comma-separated executables that prove it is installed. A hit on
+#             any one counts — distros disagree on names (bat/batcat, fd/fdfind)
+#             and a tarball in /usr/local/bin is as installed as an apt package.
+#   apt       Debian / Ubuntu package name
+#   brew      macOS package name
+#   pacman    Arch package name
+#   fallback  used when the column above is `-`, or the manager is unknown:
+#               cargo:CRATE | go:MODULE | npm:PACKAGE | manual:URL
+#
+#group   name             bin              apt               brew          pacman        fallback
+
+# Without these the shell config itself degrades: bat backs the git/fzf
+# previews in .zsh/functions/index.zsh, eza backs the ls aliases.
+core     zsh              zsh              zsh               zsh           zsh           -
+core     git              git              git               git           git           -
+core     curl             curl             curl              curl          curl          -
+core     stow             stow             stow              stow          stow          -
+core     fzf              fzf              fzf               fzf           fzf           -
+core     bat              bat,batcat       bat               bat           bat           cargo:bat
+core     eza              eza              eza               eza           eza           cargo:eza
+
+# LazyVim and what it shells out to. ripgrep and fd back the pickers; a C
+# compiler builds treesitter parsers at install time.
+nvim     neovim           nvim             neovim            neovim        neovim        manual:https://github.com/neovim/neovim/blob/master/INSTALL.md
+nvim     ripgrep          rg               ripgrep           ripgrep       ripgrep       cargo:ripgrep
+nvim     fd               fd,fdfind        fd-find           fd            fd            cargo:fd-find
+nvim     c-compiler       cc,gcc           build-essential   -             base-devel    manual:https://developer.apple.com/xcode/resources/
+nvim     unzip            unzip            unzip             unzip         unzip         -
+
+dev      lazygit          lazygit          lazygit           lazygit       lazygit       go:github.com/jesseduffield/lazygit@latest
+dev      gh               gh               gh                gh            github-cli    manual:https://github.com/cli/cli#installation
+dev      jq               jq               jq                jq            jq            -
+dev      btop             btop             btop              btop          btop          -
