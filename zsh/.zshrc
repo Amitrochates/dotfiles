@@ -66,6 +66,12 @@ export NVM_DIR="$HOME/.nvm"
 # fzf installs its own completion + keybindings
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
+# Bound Ctrl-T / Alt-C to `fd` instead of fzf's built-in walker.
+# The built-in walker's "follow" flag chases symlinks and can spin
+# forever on loops (snap/.wine/etc), eating all RAM and a CPU core.
+export FZF_CTRL_T_COMMAND='fd --type f --type d --hidden --exclude .git'
+export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+
 # -------------------------
 # PATH Additions (safe minimal defaults)
 # -------------------------
