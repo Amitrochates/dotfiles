@@ -131,6 +131,19 @@ _pkg_fallback_install() {
         print -P "%F{yellow}⚠%f $n needs npm"; return 1
       fi
       ;;
+    uv)
+      if command -v uv >/dev/null 2>&1; then
+        print -P "%F{blue}==>%f uv tool install $arg"; uv tool install "$arg"
+      else
+        print -P "%F{yellow}⚠%f $n needs uv — install the uv row first"; return 1
+      fi
+      ;;
+    sh)
+      # Vendor install script. Shown before it runs; you confirm each one.
+      print -P "%F{blue}==>%f curl -fsSL $arg | bash"
+      read -q "?run it? [y/N] " || { print; return 1 }; print
+      curl -fsSL "$arg" | bash
+      ;;
     manual)
       print -P "%F{yellow}⚠%f $n has no scripted install here: $arg"
       return 1

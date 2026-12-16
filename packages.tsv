@@ -18,7 +18,10 @@
 #   brew      macOS package name
 #   pacman    Arch package name
 #   fallback  used when the column above is `-`, or the manager is unknown:
-#               cargo:CRATE | go:MODULE | npm:PACKAGE | manual:URL
+#               cargo:CRATE | go:MODULE | npm:PACKAGE | uv:PACKAGE |
+#               sh:URL (vendor install script, piped to bash after a prompt) | manual:URL
+#             Tools from a vendor apt repo use `-` under apt, so apt never
+#             tries a package that isn't in the stock archive.
 #
 #group   name             bin              apt               brew          pacman        fallback
 
@@ -44,3 +47,46 @@ dev      lazygit          lazygit          lazygit           lazygit       lazyg
 dev      gh               gh               gh                gh            github-cli    manual:https://github.com/cli/cli#installation
 dev      jq               jq               jq                jq            jq            -
 dev      btop             btop             btop              btop          btop          -
+
+# Language toolchains and version managers. Install these first: later rows
+# fall back to cargo/go/npm/uv. After nvm, open a new shell: nvm install --lts
+lang     rustup           rustup,cargo     -                 rustup        rustup        sh:https://sh.rustup.rs
+lang     go               go               -                 go            go            manual:https://go.dev/dl/
+lang     node             node,npm         -                 -             -             sh:https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh
+lang     pnpm             pnpm             -                 pnpm          pnpm          npm:pnpm
+lang     bun              bun              -                 -             -             sh:https://bun.sh/install
+lang     uv               uv               -                 uv            uv            sh:https://astral.sh/uv/install.sh
+lang     python3          python3          python3           python        python        -
+
+# Everyday CLI
+cli      tmux             tmux             tmux              tmux          tmux          -
+cli      ranger           ranger           ranger            ranger        ranger        -
+cli      lazydocker       lazydocker       -                 lazydocker    lazydocker    go:github.com/jesseduffield/lazydocker@latest
+cli      pgcli            pgcli            -                 pgcli         pgcli         uv:pgcli
+cli      psql             psql             postgresql-client libpq         postgresql-libs -
+cli      redis-cli        redis-cli        redis-tools       redis         redis         -
+cli      semgrep          semgrep          -                 semgrep       -             uv:semgrep
+cli      kaggle           kaggle           -                 -             -             uv:kaggle
+
+# Infra and cloud
+infra    docker           docker           -                 -             docker        sh:https://get.docker.com
+infra    tailscale        tailscale        -                 tailscale     tailscale     sh:https://tailscale.com/install.sh
+infra    aws              aws              -                 awscli        aws-cli-v2    manual:https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+infra    gcloud           gcloud           -                 -             -             manual:https://cloud.google.com/sdk/docs/install
+infra    ngrok            ngrok            -                 ngrok         -             manual:https://ngrok.com/download
+infra    infisical        infisical        -                 infisical     -             manual:https://infisical.com/docs/cli/overview
+
+# AI coding agents
+ai       claude           claude           -                 -             -             sh:https://claude.ai/install.sh
+ai       greplica         greplica         -                 -             -             npm:greplica
+ai       meridian         meridian         -                 -             -             npm:@rynfar/meridian
+ai       pi               pi               -                 -             -             npm:@mariozechner/pi-coding-agent
+ai       openhands        openhands        -                 -             -             uv:openhands
+
+# Desktop apps (GUI; vendor .deb / AppImage)
+gui      vscode           code             -                 visual-studio-code -        manual:https://code.visualstudio.com/download
+gui      cursor           cursor           -                 cursor        -             manual:https://cursor.com/download
+gui      chrome           google-chrome    -                 google-chrome -             manual:https://www.google.com/chrome/
+gui      obsidian         obsidian         -                 obsidian      obsidian      manual:https://obsidian.md/download
+gui      sqlitebrowser    sqlitebrowser    sqlitebrowser     db-browser-for-sqlite sqlitebrowser -
+gui      scrcpy           scrcpy           scrcpy            scrcpy        scrcpy        -
