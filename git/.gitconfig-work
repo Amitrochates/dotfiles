@@ -1,0 +1,12 @@
+[user]
+    name = Shlok Agrawal
+    email = shlok.agrawal@eximple.in
+[core]
+    sshCommand = ssh -i ~/.ssh/id_ed25519_work -o IdentitiesOnly=yes
+# Under ~/work every github.com remote goes through the github-work SSH alias (work key).
+# Without this the personal key from ~/.ssh/config "Host github.com" is offered first.
+[url "git@github-work:"]
+    insteadOf = git@github.com:
+# Exception: repos only the personal account can reach keep the default host (personal key).
+[url "git@github.com:rishipatel-dev/"]
+    insteadOf = git@github.com:rishipatel-dev/

@@ -110,6 +110,31 @@ export PATH="$PATH:$HOME/.dual-graph"
 
 # ---------------------------------------------------------------
 # Machine-local overrides (NOT tracked in dotfiles)
+# ---------------------------------------------------------------
+# Work setup (Eximple)
+# ---------------------------------------------------------------
+# sesh: guard against launching agents outside a git repo + completions
+[ -f "$HOME/work/eximple-docs/shell/sesh.zsh" ] && \
+  source "$HOME/work/eximple-docs/shell/sesh.zsh"
+
+# claude-lord: workspace/feature mapping + task notes in the picker's detail pane
+export CLAUDE_LORD_WORKSPACES="$HOME/work/eximple-workspaces"
+export CLAUDE_LORD_TASK_CMD='awk "/^## Current state/{f=1;next} /^## /{f=0} f && NF && !/^<!--/" "$(exdoc task path {task})"'
+export CLAUDE_LORD_TASK_LOG_CMD='exdoc task log {task} {msg}'
+
+# gh account by folder: ~/work -> shlokeximpletech, elsewhere -> Amitrochates (global active)
+_gh_account_by_dir() {
+  if [[ $PWD == $HOME/work || $PWD == $HOME/work/* ]]; then
+    [[ -z $_GH_WORK_TOKEN ]] && _GH_WORK_TOKEN=$(gh auth token --user shlokeximpletech 2>/dev/null)
+    export GH_TOKEN=$_GH_WORK_TOKEN
+  else
+    unset GH_TOKEN
+  fi
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _gh_account_by_dir
+_gh_account_by_dir
+
 # Put per-device paths, work repos, and secrets in ~/.zshrc.local
 # ---------------------------------------------------------------
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

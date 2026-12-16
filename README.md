@@ -17,8 +17,9 @@ their path inside `$HOME` — `zsh/.zshrc` becomes `~/.zshrc` when stowed.
 |---------|----------|--------------|
 | `zsh/` | `.zshrc`, `.zshenv`, `.p10k.zsh`, `.zsh/functions/` | `~/.zshrc`, `~/.p10k.zsh`, `~/.zsh/` |
 | `nvim/` | `.config/nvim/` (LazyVim + `lazy-lock.json`) | `~/.config/nvim/` |
-| `git/` | `.gitconfig`, `.config/git/ignore` (work identity stays in untracked `~/.gitconfig-work`) | `~/.gitconfig`, `~/.config/git/` |
-| `systemd/` | claude-lord user units | `~/.config/systemd/user/` |
+| `git/` | `.gitconfig`, `.gitconfig-work`, `.config/git/ignore` | `~/.gitconfig`, `~/.config/git/` |
+| `systemd/` | claude-lord user units + drop-in (stowed `--no-folding`) | `~/.config/systemd/user/` |
+| `ssh/` | `.ssh/config` (hosts and key names only, never keys) | `~/.ssh/config` |
 
 Top-level **files** are not packages and are never symlinked — stow only sees
 directories here:
@@ -27,6 +28,7 @@ directories here:
 |------|---------|
 | `packages.tsv` | the CLI tools this config expects, read by `pkg` (see §5) |
 | `setup.sh` | one-shot bootstrap |
+| `gnome/` | not stowed: `export.sh` snapshots GNOME extensions + dconf settings, `restore.sh` reinstalls them on a new machine |
 
 **Invariant:** no tracked file may hardcode a path outside `$HOME`, or any
 username. Anything machine-specific belongs in `~/.zshrc.local` (see below).

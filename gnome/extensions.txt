@@ -1,0 +1,11 @@
+multi-monitors-bar@frederykabryan
+clipboard-indicator@tudmotu.com
+blur-my-shell@aunetx
+lockkeys@vaina.lt
+just-perfection-desktop@just-perfection
+paperwm@paperwm.github.com
+Vitals@CoreCoding.com
+space-bar@luchrioh
+tiling-assistant@leleat-on-github
+runcat@kolesnikov.se
+extensions-sync@elhan.io

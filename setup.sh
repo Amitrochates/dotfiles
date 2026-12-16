@@ -6,7 +6,10 @@ set -euo pipefail
 shopt -s nullglob dotglob   # globs match dotfiles, and vanish when empty
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(zsh nvim git systemd)
+PACKAGES=(zsh nvim git ssh)
+# systemd ignores a drop-in directory that is itself a symlink, so this one is
+# stowed with --no-folding: real directories, symlinked files.
+NOFOLD_PACKAGES=(systemd)
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$1"; }
@@ -71,7 +74,7 @@ clear_conflict() {
     fi
 }
 
-for pkg in "${PACKAGES[@]}"; do
+for pkg in "${PACKAGES[@]}" "${NOFOLD_PACKAGES[@]}"; do
     for item in "$DOTFILES/$pkg"/*; do
         clear_conflict "$item" "$(basename "$item")"
     done
@@ -80,8 +83,11 @@ done
 # ---------------------------------------------------------------
 # 3. Stow
 # ---------------------------------------------------------------
-info "stowing: ${PACKAGES[*]}"
+info "stowing: ${PACKAGES[*]} ${NOFOLD_PACKAGES[*]}"
 stow --dir="$DOTFILES" --target="$HOME" --restow "${PACKAGES[@]}"
+stow --dir="$DOTFILES" --target="$HOME" --restow --no-folding "${NOFOLD_PACKAGES[@]}"
+chmod 600 "$DOTFILES/ssh/.ssh/config"
+command -v systemctl >/dev/null 2>&1 && systemctl --user daemon-reload 2>/dev/null || true
 
 # ---------------------------------------------------------------
 # 4. Machine-local file
