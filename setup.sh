@@ -6,7 +6,7 @@ set -euo pipefail
 shopt -s nullglob dotglob   # globs match dotfiles, and vanish when empty
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(zsh nvim)
+PACKAGES=(zsh nvim git systemd)
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$1"; }

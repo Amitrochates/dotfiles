@@ -1,0 +1,9 @@
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[user]
+	email = shlok.agrawal@hotmail.com
+	name = Shlok Agrawal
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work

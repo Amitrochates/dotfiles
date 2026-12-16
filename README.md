@@ -15,8 +15,10 @@ their path inside `$HOME` — `zsh/.zshrc` becomes `~/.zshrc` when stowed.
 
 | Package | Contents | Symlinked to |
 |---------|----------|--------------|
-| `zsh/` | `.zshrc`, `.p10k.zsh`, `.zsh/functions/` | `~/.zshrc`, `~/.p10k.zsh`, `~/.zsh/` |
+| `zsh/` | `.zshrc`, `.zshenv`, `.p10k.zsh`, `.zsh/functions/` | `~/.zshrc`, `~/.p10k.zsh`, `~/.zsh/` |
 | `nvim/` | `.config/nvim/` (LazyVim + `lazy-lock.json`) | `~/.config/nvim/` |
+| `git/` | `.gitconfig`, `.config/git/ignore` (work identity stays in untracked `~/.gitconfig-work`) | `~/.gitconfig`, `~/.config/git/` |
+| `systemd/` | claude-lord user units | `~/.config/systemd/user/` |
 
 Top-level **files** are not packages and are never symlinked — stow only sees
 directories here:

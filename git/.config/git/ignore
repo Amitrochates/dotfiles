@@ -1,0 +1,7 @@
+**/.claude/settings.local.json
+
+# Claude/AI docs — local-first, mirrored into ~/work/eximple-docs vault (see exdoc)
+docs/ai/
+
+# sesh writes the workspace brief here on every `sesh enter` (bin/sesh write_primary_context)
+CLAUDE.local.md
