@@ -76,6 +76,9 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
 # PATH Additions (safe minimal defaults)
 # -------------------------
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+# Toolchains: set before index.zsh so its background package check sees them.
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH:/usr/local/go/bin"
 
 # ---------------------------------------------------------------
 # Load your custom functions, aliases, and scripts
@@ -95,14 +98,9 @@ else
   [[ -r ~/.p10k.zsh ]] && source ~/.p10k.zsh
 fi
 
-export PATH=$PATH:/usr/local/go/bin
-
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
 
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
